@@ -1,0 +1,323 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaVida | Captación de agua pluvial</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>💧 AquaVida</h1>
+        <p>Captando agua de lluvia, cuidando nuestro futuro.</p>
+    </header>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#calculadora">Calculadora</a>
+        <a href="#registros">Registros</a>
+        <a href="#tanques">Tanques</a>
+        <a href="#estadisticas">Estadísticas</a>
+        <a href="#consejos">Consejos</a>
+        <a href="#graficas">Gráficas</a>
+        <a href="#consumo">Consumo</a>
+        <a href="#reporte-mensual">Reportes</a>
+    </nav>
+
+    <main>
+
+        <!-- PANEL DE INICIO -->
+        <section class="panel-inicio bienvenida" id="inicio">
+
+            <h2>💧 Bienvenido a AquaVida</h2>
+
+            <p>
+                Sistema inteligente para administrar,
+                aprovechar y cuidar el agua de lluvia.
+            </p>
+
+            <div class="tarjetas-panel">
+
+                <div class="tarjeta-panel">
+                    <h3>🌧️ Lluvias registradas</h3>
+                    <p id="panel-lluvias">0</p>
+                </div>
+
+                <div class="tarjeta-panel">
+                    <h3>💧 Agua almacenada</h3>
+                    <p id="panel-agua">0 L</p>
+                </div>
+
+                <div class="tarjeta-panel">
+                    <h3>🚿 Agua consumida</h3>
+                    <p id="panel-consumo">0 L</p>
+                </div>
+
+                <div class="tarjeta-panel">
+                    <h3>🏠 Tanques registrados</h3>
+                    <p id="panel-tanques">0</p>
+                </div>
+
+            </div>
+
+            <div class="bienvenida-panel">
+                <h3>🌱 Cada gota cuenta</h3>
+                <p>
+                    Aprovechar el agua pluvial ayuda a reducir
+                    el desperdicio y promueve un futuro sostenible.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- CALCULADORA -->
+        <section id="calculadora">
+            <h2>💧 Calculadora de agua pluvial</h2>
+            <p>Descubre cuánta agua puedes recolectar en tu vivienda.</p>
+
+            <form id="formulario-calculadora">
+
+                <label for="superficie">Superficie del techo (m²):</label>
+                <input type="number" id="superficie" min="0.01" step="any" required>
+
+                <label for="precipitacion">Precipitación (mm):</label>
+                <input type="number" id="precipitacion" min="0" step="any" required>
+
+                <label for="coeficiente">Coeficiente de captación:</label>
+
+                <select id="coeficiente">
+                    <option value="0.8">Techo de concreto (80%)</option>
+                    <option value="0.9">Techo metálico (90%)</option>
+                    <option value="0.75">Techo de teja (75%)</option>
+                </select>
+
+                <button type="submit">Calcular agua recolectada</button>
+
+            </form>
+
+            <div id="resultado-calculadora" class="resultado"></div>
+        </section>
+
+        <!-- REGISTRO DE LLUVIAS -->
+        <section id="registros">
+
+            <h2>🌧️ Registro de lluvias</h2>
+            <p>Registra las precipitaciones y almacena el agua recolectada en tus tanques.</p>
+
+            <form id="formulario-lluvia">
+
+                <label for="fecha-lluvia">Fecha de la lluvia:</label>
+                <input type="date" id="fecha-lluvia" required>
+
+                <label for="cantidad-lluvia">Precipitación (milímetros):</label>
+                <input type="number" id="cantidad-lluvia" min="0.1" step="any" required>
+
+                <label for="tanque-lluvia">Tanque donde almacenar el agua:</label>
+                <select id="tanque-lluvia" required>
+                    <option value="">Selecciona un tanque</option>
+                </select>
+
+                <label for="agua-recolectada">Agua recolectada (litros):</label>
+                <input
+                    type="number"
+                    id="agua-recolectada"
+                    min="0.01"
+                    step="any"
+                    placeholder="Ej. 150"
+                    required
+                >
+
+                <button type="submit">💧 Registrar lluvia y almacenar agua</button>
+
+            </form>
+
+            <h3>Historial de precipitaciones</h3>
+
+            <div id="lista-lluvias">
+                <p>Aún no hay registros de lluvia.</p>
+            </div>
+
+        </section>
+
+        <!-- TANQUES -->
+        <section id="tanques">
+
+            <h2>🛢️ Control de tanques</h2>
+            <p>Administra la capacidad y el almacenamiento de agua.</p>
+
+            <form id="formulario-tanque">
+
+                <label for="nombre-tanque">Nombre del tanque:</label>
+                <input type="text" id="nombre-tanque" placeholder="Ej. Tanque principal" required>
+
+                <label for="capacidad-tanque">Capacidad total (litros):</label>
+                <input type="number" id="capacidad-tanque" min="1" step="any" required>
+
+                <label for="agua-tanque">Agua almacenada (litros):</label>
+                <input type="number" id="agua-tanque" min="0" step="any" required>
+
+                <button type="submit">Guardar tanque</button>
+
+            </form>
+
+            <h3>Mis tanques</h3>
+
+            <div id="lista-tanques">
+                <p>Aún no hay tanques registrados.</p>
+            </div>
+
+        </section>
+
+        <!-- CONSUMO -->
+        <section id="consumo">
+
+            <h2>🚿 Registro de consumo de agua</h2>
+            <p>Registra el agua que utilizas en tus actividades diarias.</p>
+
+            <form id="formulario-consumo">
+
+                <label for="actividad">Actividad:</label>
+
+                <select id="actividad" required>
+                    <option value="">Selecciona una actividad</option>
+                    <option value="Lavar ropa">Lavar ropa</option>
+                    <option value="Limpiar">Limpiar</option>
+                    <option value="Regar plantas">Regar plantas</option>
+                    <option value="Lavar el patio">Lavar el patio</option>
+                    <option value="Otro">Otro</option>
+                </select>
+
+                <label for="cantidad-consumo">Cantidad utilizada (litros):</label>
+                <input type="number" id="cantidad-consumo" min="1" step="any" required>
+
+                <label for="fecha-consumo">Fecha:</label>
+                <input type="date" id="fecha-consumo" required>
+
+                <button type="submit">Registrar consumo</button>
+
+            </form>
+
+            <h3>Historial de consumo</h3>
+            <div id="lista-consumos"></div>
+
+        </section>
+
+        <!-- ESTADÍSTICAS -->
+        <section id="estadisticas">
+
+            <h2>📊 Estadísticas de AquaVida</h2>
+            <p>Consulta el resumen de tu sistema de captación.</p>
+
+            <div id="resumen-estadisticas">
+
+                <div class="tarjeta-estadistica">
+                    <h3>Lluvias registradas</h3>
+                    <p id="total-lluvias">0</p>
+                </div>
+
+                <div class="tarjeta-estadistica">
+                    <h3>Precipitación acumulada</h3>
+                    <p id="total-precipitacion">0 mm</p>
+                </div>
+
+                <div class="tarjeta-estadistica">
+                    <h3>Tanques registrados</h3>
+                    <p id="total-tanques">0</p>
+                </div>
+
+                <div class="tarjeta-estadistica">
+                    <h3>Agua disponible</h3>
+                    <p id="total-agua">0 litros</p>
+                </div>
+
+                <div class="tarjeta-estadistica">
+                    <h3>Agua consumida</h3>
+                    <p id="total-consumo">0 litros</p>
+                </div>
+
+                <div class="tarjeta-estadistica">
+                    <h3>Balance de agua</h3>
+                    <p id="balance-agua">0 litros</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- GRÁFICAS -->
+        <section id="graficas">
+
+            <h2>📈 Gráficas de AquaVida</h2>
+            <p>Visualiza los datos de tu sistema de captación de agua.</p>
+
+            <div class="contenedor-grafica">
+                <h3>Precipitación registrada</h3>
+                <canvas id="grafica-lluvias"></canvas>
+            </div>
+
+            <div class="contenedor-grafica">
+                <h3>Almacenamiento de agua por tanque</h3>
+                <canvas id="grafica-tanques"></canvas>
+            </div>
+
+            <div class="contenedor-grafica">
+                <h3>Consumo de agua por actividad</h3>
+                <canvas id="grafica-consumos"></canvas>
+            </div>
+
+        </section>
+
+        <!-- REPORTE MENSUAL -->
+        <section id="reporte-mensual">
+
+            <h2>📊 Reporte mensual</h2>
+            <p>Consulta el resumen de captación y consumo de agua por mes.</p>
+
+            <label for="mes-reporte">Selecciona el mes:</label>
+            <input type="month" id="mes-reporte">
+
+            <button type="button" onclick="generarReporteMensual()">
+                Generar reporte
+            </button>
+
+            <button type="button" onclick="descargarReportePDF()">
+                📄 Descargar reporte PDF
+            </button>
+
+            <div id="resultado-reporte">
+                <p>Selecciona un mes para consultar el reporte.</p>
+            </div>
+
+        </section>
+
+        <!-- CONSEJOS -->
+        <section id="consejos">
+
+            <h2>🌱 Consejos ambientales</h2>
+            <p>Descubre cómo aprovechar mejor el agua.</p>
+
+            <ul>
+                <li>Mantén limpios los techos y canaletas.</li>
+                <li>Utiliza filtros para retirar hojas y residuos.</li>
+                <li>Mantén los depósitos tapados.</li>
+                <li>Revisa periódicamente tus instalaciones.</li>
+                <li>Utiliza el agua recolectada para actividades adecuadas, como el riego.</li>
+            </ul>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>💧 AquaVida | Cuidar el agua es cuidar nuestro futuro.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="./script.js"></script>
+
+</body>
+</html>

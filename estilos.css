@@ -1,0 +1,389 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f8ff;
+    color: #17324d;
+}
+
+header {
+    background: linear-gradient(135deg, #087ca7, #12a8a8);
+    color: white;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 17px;
+}
+
+nav {
+    background-color: #064e70;
+    padding: 18px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #8ee7e7;
+}
+
+main {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+section {
+    background-color: white;
+    padding: 35px;
+    margin-bottom: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.bienvenida {
+    text-align: center;
+    padding: 55px 30px;
+    background: linear-gradient(135deg, #d9f4f5, #ffffff);
+}
+
+section h2 {
+    color: #087ca7;
+    margin-bottom: 18px;
+    font-size: 26px;
+}
+
+section h3 {
+    margin: 20px 0 12px;
+    color: #064e70;
+}
+
+section p {
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+label {
+    font-weight: bold;
+}
+
+input, select {
+    padding: 12px;
+    border: 1px solid #b5cbd5;
+    border-radius: 8px;
+    font-size: 16px;
+    width: 100%;
+}
+
+button {
+    background-color: #087ca7;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 8px 0;
+}
+
+button:hover {
+    background-color: #064e70;
+}
+
+.resultado {
+    background-color: #e2f7f5;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.tarjeta-estadistica {
+    background-color: #e8f6fa;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    border-left: 5px solid #12a8a8;
+}
+
+.tarjeta-estadistica p {
+    color: #087ca7;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+#resumen-estadisticas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 25px;
+}
+
+#lista-lluvias > div,
+#lista-tanques > div {
+    background-color: #f3f9fb;
+    padding: 18px;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+progress {
+    width: 100%;
+    height: 18px;
+    accent-color: #12a8a8;
+}
+
+ul {
+    padding-left: 25px;
+    line-height: 2;
+}
+
+footer {
+    background-color: #064e70;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 30px;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    main {
+        padding: 12px;
+    }
+
+    section {
+        padding: 25px 18px;
+    }
+
+    #resumen-estadisticas {
+        grid-template-columns: 1fr;
+    }
+}
+
+.contenedor-grafica {
+    background-color: #f3f9fb;
+    padding: 20px;
+    margin-top: 25px;
+    border-radius: 12px;
+    width: 100%;
+    min-height: 300px;
+}
+
+.contenedor-grafica canvas {
+    width: 100%;
+    max-height: 350px;
+}
+/* REGISTRO DE CONSUMO */
+
+#consumo {
+    background-color: #ffffff;
+    padding: 30px;
+    margin: 30px auto;
+    border-radius: 15px;
+    max-width: 900px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+#consumo h2 {
+    color: #168aad;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+#consumo p {
+    text-align: center;
+    color: #555;
+    margin-bottom: 25px;
+}
+
+#formulario-consumo {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#formulario-consumo label {
+    font-weight: bold;
+    color: #333;
+}
+
+#formulario-consumo input,
+#formulario-consumo select {
+    padding: 12px;
+    border: 1px solid #b8dce8;
+    border-radius: 8px;
+    font-size: 16px;
+    width: 100%;
+}
+
+#formulario-consumo button {
+    background-color: #168aad;
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+#formulario-consumo button:hover {
+    background-color: #126782;
+}
+
+#consumo h3 {
+    color: #168aad;
+    margin-top: 30px;
+}
+
+/* =====================================
+   PANEL PRINCIPAL DE AQUAVIDA
+===================================== */
+
+.panel-inicio {
+    background: linear-gradient(135deg, #d9f4f5, #ffffff);
+    padding: 45px 30px;
+    border-radius: 20px;
+}
+
+.panel-inicio h2 {
+    font-size: 30px;
+    color: #064e70;
+}
+
+/* TARJETAS DEL PANEL */
+
+.tarjetas-panel {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin: 35px 0;
+}
+
+.tarjeta-panel {
+    background: white;
+    padding: 25px 15px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 80, 110, 0.10);
+    border-bottom: 5px solid #12a8a8;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.tarjeta-panel:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 22px rgba(0, 80, 110, 0.18);
+}
+
+.tarjeta-panel h3 {
+    color: #064e70;
+    font-size: 16px;
+    margin: 0 0 15px;
+}
+
+.tarjeta-panel p {
+    color: #087ca7;
+    font-size: 27px;
+    font-weight: bold;
+    margin: 0;
+}
+
+/* COLORES DE LAS TARJETAS */
+
+.tarjeta-panel:nth-child(1) {
+    border-bottom-color: #168aad;
+}
+
+.tarjeta-panel:nth-child(2) {
+    border-bottom-color: #12a8a8;
+}
+
+.tarjeta-panel:nth-child(3) {
+    border-bottom-color: #48a9a6;
+}
+
+.tarjeta-panel:nth-child(4) {
+    border-bottom-color: #64b5f6;
+}
+
+/* MENSAJE DE BIENVENIDA */
+
+.bienvenida-panel {
+    background: #e8f6fa;
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 25px;
+    border-left: 5px solid #12a8a8;
+}
+
+.bienvenida-panel p {
+    color: #17324d;
+    margin: 0;
+}
+
+/* DISEÑO RESPONSIVO */
+
+@media (max-width: 850px) {
+    .tarjetas-panel {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .tarjetas-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .tarjeta-panel {
+        padding: 22px;
+    }
+
+    .tarjeta-panel p {
+        font-size: 24px;
+    }
+
+    .panel-inicio {
+        padding: 30px 18px;
+    }
+}
+
+
